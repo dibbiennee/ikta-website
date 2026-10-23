@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { courses, slugCorso } from '@/data/corsi'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -7,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://iktaworld.com/chi-siamo', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://iktaworld.com/chi-siamo/organigramma', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: 'https://iktaworld.com/formazione', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    ...courses.map((c) => ({ url: `https://iktaworld.com/formazione/${slugCorso(c.discipline)}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: 'https://iktaworld.com/gare', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
     { url: 'https://iktaworld.com/affiliazione', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://iktaworld.com/contatti', lastModified: new Date(), changeFrequency: 'yearly', priority: 0.5 },

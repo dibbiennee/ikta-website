@@ -1,4 +1,4 @@
-// Corsi di formazione IKTA - dati (estratti da components/CorsiAccordion.tsx)
+// Corsi di formazione IKTA - dati. Usati da /formazione (elenco) e da /formazione/[corso] (pagina completa di ogni corso).
 
 export type Module = {
   title: string;
@@ -805,3 +805,14 @@ export const courses: Course[] = [
     ],
   },
 ];
+
+// ==================== PAGINE DEI CORSI ====================
+
+// Indirizzo della pagina di ogni corso: /formazione/corso-istruttore-kick-boxing, ecc.
+export function slugCorso(discipline: string): string {
+  return 'corso-istruttore-' + discipline.toLowerCase().replace(/\s+/g, '-');
+}
+
+export function corsoDaSlug(slug: string): Course | undefined {
+  return courses.find((c) => slugCorso(c.discipline) === slug);
+}

@@ -1,9 +1,8 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import CorsiAccordion from '@/components/CorsiAccordion';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { alboAllenatori, alboIstruttori, alboMaestri, alboUfficiali } from '@/data/albo';
-import { courses } from '@/data/corsi';
+import { courses, slugCorso } from '@/data/corsi';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/formazione' },
@@ -24,7 +23,7 @@ export default function FormazionePage() {
           name: 'IKTA - Intercontinental Kick Thai Boxing Association',
           url: 'https://iktaworld.com',
         },
-        url: 'https://iktaworld.com/formazione',
+        url: `https://iktaworld.com/formazione/${slugCorso(c.discipline)}`,
         hasCourseInstance: {
           '@type': 'CourseInstance',
           courseMode: 'Online',
@@ -34,7 +33,7 @@ export default function FormazionePage() {
           price: lvl.price,
           priceCurrency: 'EUR',
           availability: 'https://schema.org/InStock',
-          url: 'https://iktaworld.com/formazione',
+          url: `https://iktaworld.com/formazione/${slugCorso(c.discipline)}`,
         },
       }))
     ),
@@ -58,7 +57,21 @@ export default function FormazionePage() {
             </p>
           </div>
 
-          <CorsiAccordion />
+          {/* Un corso per pagina: programma, diplomi e prezzi completi in /formazione/corso-istruttore-... */}
+          <div className="max-w-4xl mx-auto flex flex-col gap-6 md:gap-8">
+            {courses.map((course) => (
+              <Link
+                key={course.discipline}
+                href={`/formazione/${slugCorso(course.discipline)}`}
+                className="block rounded-2xl text-white transition-all duration-300 hover:scale-[1.01]"
+                style={{ background: course.gradient, padding: '24px 28px', boxShadow: '0 4px 15px rgba(0,0,0,0.1)' }}
+              >
+                <span className="text-xs font-semibold uppercase tracking-widest opacity-70">Corso Istruttore</span>
+                <h2 className="text-2xl md:text-3xl font-bold mt-1" style={{ textAlign: 'left', marginBottom: 0 }}>{course.discipline}</h2>
+                <p className="text-white/70 text-sm mt-2" style={{ marginBottom: 0 }}>{course.levels.length} livelli formativi · FAD Online</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
