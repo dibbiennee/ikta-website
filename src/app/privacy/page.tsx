@@ -94,6 +94,7 @@ export default function PrivacyPage() {
               <h2 className="!text-2xl mb-3">6. Soggetti destinatari dei dati</h2>
               <p>I dati possono essere trattati, per nostro conto e in qualità di responsabili del trattamento, dai seguenti fornitori tecnici:</p>
               <ul className="list-disc list-inside space-y-2 ml-2">
+                <li><strong>Umami</strong> (statistiche di visita, installato da Satoshi Web su Vercel): conta le visite in forma aggregata, non usa cookie e non salva l&apos;indirizzo IP</li>
                 <li><strong>Vercel Inc.</strong> (hosting del sito) - Server in Unione Europea. <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#1e40af] underline">Privacy policy Vercel</a></li>
                 <li><strong>Indian Type Foundry (Fontshare)</strong> (CDN dei font) - Trasferimento al di fuori UE possibile. <a href="https://www.fontshare.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#1e40af] underline">Privacy policy Fontshare</a></li>
                 <li><strong>Google Ireland Limited</strong> (Google Maps embed nelle pagine contatti e palestre) - Trasferimento extra-UE secondo standard contrattuali tipo. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#1e40af] underline">Privacy policy Google</a></li>

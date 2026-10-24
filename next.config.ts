@@ -6,12 +6,13 @@ const isDev = process.env.NODE_ENV !== "production";
 const ContentSecurityPolicy = [
   "default-src 'self'",
   // 'unsafe-eval' solo in sviluppo: React lo usa per il debug. In produzione la CSP resta severa.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  // satoshi-analytics: statistiche Umami di Satoshi Web, senza cookie.
+  `script-src 'self' 'unsafe-inline' https://satoshi-analytics.vercel.app${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "frame-src 'self' https://www.google.com https://maps.google.com https://www.google.it https://maps.google.it",
-  "connect-src 'self'",
+  "connect-src 'self' https://satoshi-analytics.vercel.app",
   "form-action 'self'",
   "frame-ancestors 'self'",
   "base-uri 'self'",

@@ -100,6 +100,8 @@ export default function RootLayout({
             }),
           }}
         />
+        {/* Statistiche Umami di Satoshi Web: senza cookie, nessun dato personale */}
+        <script defer src="https://satoshi-analytics.vercel.app/s.js" data-website-id="5f67864f-a6d5-4a48-9616-b321e2f48420"></script>
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {/* Skip Navigation Link - Accessibilita WCAG */}
