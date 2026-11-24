@@ -483,6 +483,7 @@ export const belts: Belt[] = [
       { name: 'Sthepania Ohnesorge Rucci', date: '7/4/2025' },
       { name: 'Filippo Bargigli', date: '22/12/2025' },
       { name: 'Maila Pierannunzio', date: '20/6/2026' },
+      { name: 'Syria Pignanelli', date: '24/11/2026' },
     ],
   },
   {
