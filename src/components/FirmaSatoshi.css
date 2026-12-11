@@ -1,0 +1,11 @@
+/* Firma Satoshi Web: copia di ~/Lavoro/satoshi/firma-satoshi/firma.css, non modificare qui. */
+.sw-firma{--_fondo:var(--sw-fondo,#0b0b0c);--_testo:var(--sw-testo,#f4f5f7);--_segno:var(--sw-segno,#f5a623);background:var(--_fondo);color:var(--_testo);font-family:var(--sw-font,inherit);padding:var(--sw-spazio,clamp(40px,7vw,72px)) 24px calc(var(--sw-spazio,clamp(40px,7vw,72px)) + env(safe-area-inset-bottom,0px));text-align:var(--sw-allinea,center);border-top:1px solid var(--sw-linea,color-mix(in srgb,var(--_testo) 12%,transparent))}
+.sw-firma__pre{margin:0 0 14px;padding:0 0 0 .32em;font:500 11px/1.2 var(--sw-font,inherit);letter-spacing:.32em;text-transform:uppercase;color:color-mix(in srgb,var(--_testo) 62%,transparent)}
+.sw-firma__link{display:inline-block;padding:6px 4px;line-height:0;text-decoration:none;color:var(--sw-parola,var(--_testo));border-radius:6px}
+.sw-firma__link:focus-visible{outline:2px solid var(--_segno);outline-offset:6px}
+.sw-firma__logo{display:block;width:var(--sw-larghezza,clamp(220px,58vw,380px));max-width:100%;height:auto;overflow:visible}
+.sw-firma__segno{fill:var(--_segno);stroke:var(--_segno)}
+.sw-firma__segno>path:first-child{stroke:none}
+.sw-firma__parola{fill:currentColor}
+.sw-firma__nome{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (hover:hover){.sw-firma__link{transition:opacity .2s}.sw-firma__link:hover{opacity:.82}}

@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
+
+import { FirmaSatoshi } from './FirmaSatoshi';
 
 const footerLinks = {
   federazione: [
@@ -17,6 +20,7 @@ const footerLinks = {
 
 export default function Footer() {
   return (
+    <>
     <footer className="bg-gray-900 text-white mt-10">
       {/* IKTA Brand Top Bar */}
       <div className="h-1 ikta-gradient" />
@@ -176,5 +180,8 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    {/* Firma Satoshi Web: stesso fondo e testo del footer (bg-gray-900 di Tailwind 4 e bianco), così ne è la coda. */}
+    <FirmaSatoshi lingua="it" stile={{ '--sw-fondo': '#101828', '--sw-testo': '#ffffff' } as CSSProperties} />
+    </>
   );
 }
