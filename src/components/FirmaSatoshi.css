@@ -9,3 +9,6 @@
 .sw-firma__parola{fill:currentColor}
 .sw-firma__nome{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (hover:hover){.sw-firma__link{transition:opacity .2s}.sw-firma__link:hover{opacity:.82}}
+
+/* Sul telefono globals.css tiene 5rem sotto il footer per una barra in basso che il sito non usa più: con la firma sotto, quello spazio resta vuoto. */
+@media (max-width:1023px){footer:has(+ .sw-firma){padding-bottom:0}}
